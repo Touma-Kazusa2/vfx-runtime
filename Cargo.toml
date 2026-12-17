@@ -1,34 +1,11 @@
-[package]
-name = "vfx_runtime"
-version = "0.1.0"
-edition = "2024"
-publish = false
-
 [workspace]
 resolver = "3"
+members = ["crates/vfx-dynamic-material"]
 
-[features]
-json = ["dep:serde", "dep:serde_json"]
-wgsl = ["dep:naga"]
-gpu = ["wgsl", "dep:wgpu", "dep:bytemuck"]
-preview = ["gpu", "json", "dep:image", "dep:pollster"]
-
-[dependencies]
-serde = { version = "1", features = ["derive"], optional = true }
-serde_json = { version = "1", optional = true }
-naga = { version = "30", features = ["wgsl-in"], optional = true }
-wgpu = { version = "30", optional = true }
-bytemuck = { version = "1", optional = true }
-image = { version = "0.25", default-features = false, features = ["png"], optional = true }
-pollster = { version = "0.4", optional = true }
-
-[[example]]
-name = "dynamic_layout"
-required-features = ["json"]
-
-[[example]]
-name = "gpu_readback"
-required-features = ["preview"]
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
 
 [profile.dev]
 debug = 0

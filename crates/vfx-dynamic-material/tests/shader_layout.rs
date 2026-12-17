@@ -1,6 +1,6 @@
 #![cfg(feature = "wgsl")]
 
-use vfx_runtime::material::{
+use vfx_dynamic_material::material::{
     BindingKind, Material, MaterialInstance, ParameterLayout, PreparedMaterial, Scope, Texture,
     Value,
 };

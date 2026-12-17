@@ -1,0 +1,34 @@
+[package]
+name = "vfx-dynamic-material"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = true
+description = "Engine-agnostic dynamic material layouts, instances, shader generation, and optional wgpu upload support"
+readme = "README.md"
+keywords = ["vfx", "material", "wgsl", "wgpu", "graphics"]
+categories = ["graphics", "game-development"]
+
+[features]
+default = []
+json = ["dep:serde", "dep:serde_json"]
+wgsl = ["dep:naga"]
+gpu = ["wgsl", "dep:wgpu", "dep:bytemuck"]
+preview = ["gpu", "json", "dep:image", "dep:pollster"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+naga = { version = "30", features = ["wgsl-in"], optional = true }
+wgpu = { version = "30", optional = true }
+bytemuck = { version = "1", optional = true }
+image = { version = "0.25", default-features = false, features = ["png"], optional = true }
+pollster = { version = "0.4", optional = true }
+
+[[example]]
+name = "dynamic_layout"
+required-features = ["json"]
+
+[[example]]
+name = "gpu_readback"
+required-features = ["preview"]

@@ -1,4 +1,4 @@
-use vfx_runtime::material::{
+use vfx_dynamic_material::material::{
     Material, MaterialInstance, ParameterLayout, PreparedMaterial, ReloadState, Scope, SkipReason,
     Value, VertexAttributes as Attr,
 };

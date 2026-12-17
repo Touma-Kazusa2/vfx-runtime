@@ -1,6 +1,6 @@
 //! Minimal offscreen host shared by the preview and the GPU readback tests.
 use std::time::Duration;
-use vfx_runtime::material::GpuBindings;
+use vfx_dynamic_material::material::GpuBindings;
 use wgpu::*;
 
 pub struct Headless {
@@ -11,17 +11,19 @@ pub struct Headless {
 impl Headless {
     pub fn open() -> Result<Self, String> {
         let instance = Instance::new(InstanceDescriptor::new_without_display_handle_from_env());
-        let adapter =
-            vfx_runtime::preview::block_on(instance.request_adapter(&RequestAdapterOptions {
+        let adapter = vfx_dynamic_material::preview::block_on(instance.request_adapter(
+            &RequestAdapterOptions {
                 power_preference: PowerPreference::HighPerformance,
                 ..Default::default()
-            }))
-            .map_err(|e| e.to_string())?;
+            },
+        ))
+        .map_err(|e| e.to_string())?;
         let info = adapter.get_info();
         eprintln!("Adapter: {} ({:?})", info.name, info.backend);
-        let (device, queue) =
-            vfx_runtime::preview::block_on(adapter.request_device(&DeviceDescriptor::default()))
-                .map_err(|e| e.to_string())?;
+        let (device, queue) = vfx_dynamic_material::preview::block_on(
+            adapter.request_device(&DeviceDescriptor::default()),
+        )
+        .map_err(|e| e.to_string())?;
         Ok(Self { device, queue })
     }
 
@@ -105,7 +107,7 @@ impl Headless {
                 multiview_mask: None,
                 cache: None,
             });
-        match vfx_runtime::preview::block_on(errors.pop()) {
+        match vfx_dynamic_material::preview::block_on(errors.pop()) {
             Some(error) => Err(error.to_string()),
             None => Ok(pipeline),
         }

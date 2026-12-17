@@ -1,6 +1,6 @@
 #![cfg(feature = "json")]
 
-use vfx_runtime::material::{ParameterLayout, Scope, Texture};
+use vfx_dynamic_material::material::{ParameterLayout, Scope, Texture};
 
 #[test]
 fn textures_and_luts_are_material_owned_and_keep_sampling_metadata() {

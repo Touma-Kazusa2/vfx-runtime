@@ -1,6 +1,6 @@
 //! 依次载入外部材质文件，观察同一个实例的参数如何随布局变化。
 use std::{env, fs, path::PathBuf, process::ExitCode};
-use vfx_runtime::material::{
+use vfx_dynamic_material::material::{
     Material, MaterialInstance, ParameterLayout, PreparedMaterial, ReloadState, Scope, Value,
     VertexAttributes,
 };

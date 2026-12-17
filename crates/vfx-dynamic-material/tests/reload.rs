@@ -1,5 +1,5 @@
 use std::rc::Rc;
-use vfx_runtime::material::{Material, PreparedMaterial, ReloadState, Revision};
+use vfx_dynamic_material::material::{Material, PreparedMaterial, ReloadState, Revision};
 
 fn prepared<P>(program: P) -> PreparedMaterial<P> {
     PreparedMaterial {

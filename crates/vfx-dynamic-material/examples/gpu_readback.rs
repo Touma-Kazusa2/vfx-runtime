@@ -2,11 +2,11 @@
 mod support;
 
 use support::Headless;
-use vfx_runtime::material::{
+use vfx_dynamic_material::material::{
     GpuBindings, Material, MaterialInstance, ParameterLayout, PreparedMaterial, Scope, Texture,
     Value, VertexAttributes,
 };
-use vfx_runtime::preview::block_on;
+use vfx_dynamic_material::preview::block_on;
 
 fn assert_pixel(image: &image::RgbaImage, x: u32, expected: [u8; 4]) {
     assert_eq!(image.get_pixel(x, 0).0, expected, "pixel {x}");
