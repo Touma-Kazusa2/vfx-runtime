@@ -1,0 +1,11 @@
+[package]
+name = "runtime-preview"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+bevy = { version = "=0.20.1", default-features = false, features = ["bevy_asset"] }
+bevy-vfx-material = { path = "../../crates/bevy-vfx-material" }
+vfx-dynamic-material = { path = "../../crates/vfx-dynamic-material", features = ["json"] }

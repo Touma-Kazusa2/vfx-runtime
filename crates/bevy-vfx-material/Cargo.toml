@@ -1,0 +1,13 @@
+[package]
+name = "bevy-vfx-material"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Bevy host adapter for the engine-agnostic vfx-dynamic-material runtime"
+repository = "https://github.com/Touma-Kazusa2/vfx-runtime"
+
+[dependencies]
+bevy = { version = "=0.20.1", default-features = false, features = ["bevy_asset"] }
+thiserror = "2"
+vfx-dynamic-material = { path = "../vfx-dynamic-material", features = ["json", "wgsl"] }

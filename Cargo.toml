@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/vfx-dynamic-material"]
+members = ["apps/runtime-preview", "crates/bevy-vfx-material", "crates/vfx-dynamic-material"]
 
 [workspace.package]
 version = "0.1.0"
