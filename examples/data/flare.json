@@ -1,0 +1,8 @@
+{
+  "parameters": [
+    { "name": "tint", "type": "color", "scope": "instance", "space": "linear", "value": [2, 0.4, 0.1, 0.5] },
+    { "name": "intensity", "type": "float", "value": 3 },
+    { "name": "dissolve", "type": "float", "scope": "instance", "value": 0.1 },
+    { "name": "direction", "type": "vec3", "scope": "instance", "value": [0, 1, 0] }
+  ]
+}

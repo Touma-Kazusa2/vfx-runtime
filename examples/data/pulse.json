@@ -1,0 +1,7 @@
+{
+  "parameters": [
+    { "name": "intensity", "type": "float", "value": 1.5 },
+    { "name": "dissolve", "type": "float", "scope": "instance", "value": 0 },
+    { "name": "uv_offset", "type": "vec2", "scope": "instance", "value": [0, 0] }
+  ]
+}
