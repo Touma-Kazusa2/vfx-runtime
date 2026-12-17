@@ -6,6 +6,7 @@ license.workspace = true
 publish = true
 description = "Engine-agnostic dynamic material layouts, instances, shader generation, and optional wgpu upload support"
 readme = "README.md"
+repository = "https://github.com/Touma-Kazusa2/vfx-runtime"
 keywords = ["vfx", "material", "wgsl", "wgpu", "graphics"]
 categories = ["graphics", "game-development"]
 
