@@ -12,8 +12,10 @@ use bevy::{
 };
 use std::collections::HashMap;
 use vfx_dynamic_material::material::{
-    Material, MaterialInstance, Parameter, ParameterError, ParameterLayout, PreparedMaterial,
-    Revision, SkipReason, Value, VertexAttributes,
+    Material, MaterialInstance, PreparedMaterial, Revision, SkipReason,
+};
+pub use vfx_dynamic_material::material::{
+    NumericType, Parameter, ParameterError, ParameterLayout, Scope, Value, VertexAttributes,
 };
 
 /// A Bevy asset containing a runtime parameter layout.
